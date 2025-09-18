@@ -75,9 +75,63 @@ export type FormattedCustomersTable = {
   total_paid: string;
 };
 
+export type CuartelerosTableType = {
+  id: string;
+  name: string;
+  image_url: string;
+};
+
+export type PersonalField = {
+  id: string;
+  name: string;
+  image_url: string;
+  cargo: string;
+  legajo: string;
+  estado: string;
+  chofer: string;
+  situacion: string;
+  servicios: string;
+};
+
+export type PersonalTableType = {
+  id: string;
+  name: string;
+  image_url: string;
+  cargo: string;
+  legajo: string;
+  estado: string;
+  chofer: string;
+  situacion: string;
+};
+
+export type FormattedPersonalTable = {
+  id: string;
+  name: string;
+  image_url: string;
+  cargo: string;
+  legajo: string;
+  estado: string;
+  chofer: string;
+  situacion: string;
+  servicios: string;
+};
+
+export type FormattedCuartelerosTable = {
+  id: string;
+  name: string;
+  image_url: string;
+};
+
+
 export type CustomerField = {
   id: string;
   name: string;
+};
+
+export type CuarteleroField = {
+  id: string;
+  name: string;
+  image_url: string;
 };
 
 export type InvoiceForm = {
@@ -86,3 +140,34 @@ export type InvoiceForm = {
   amount: number;
   status: 'pending' | 'paid';
 };
+
+export type CuarteleroForm = {
+  id: string;
+  name: string;
+  image_url: string;
+};
+
+export const jerarquias = [
+  // Grupo A
+  { id: "cadete", name: "Cadete" },
+  { id: "bombero", name: "Bombero" },
+
+  // Grupo B
+  { id: "subayudante", name: "Suboficial Subayudante" },
+  { id: "ayudante", name: "Suboficial Ayudante" },
+  { id: "ayudante_primera", name: "Suboficial Ayudante de Primera" },
+
+  // Grupo C
+  { id: "ayudante_principal", name: "Suboficial Ayudante Principal" },
+  { id: "ayudante_mayor", name: "Suboficial Ayudante Mayor" },
+
+  // Grupo D
+  { id: "oficial_auxiliar", name: "Oficial Auxiliar" },
+  { id: "oficial_auxiliar_escuadra", name: "Oficial Auxiliar de Escuadra" },
+  { id: "oficial_auxiliar_dotacion", name: "Oficial Auxiliar de Dotación" },
+
+  { id: "subcomandante", name: "Subcomandante" },
+  { id: "comandante", name: "Comandante" },
+  { id: "comandante_mayor", name: "Comandante Mayor" },
+  { id: "comandante_general", name: "Comandante General" },
+];

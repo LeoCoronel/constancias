@@ -4,6 +4,7 @@ import {
   UserGroupIcon,
   HomeIcon,
   DocumentDuplicateIcon,
+  
 } from '@heroicons/react/24/outline';
 import clsx from 'clsx';
 import Link from 'next/link';
@@ -13,11 +14,12 @@ import { usePathname } from 'next/navigation';
 const links = [
   { name: 'Home', href: '/dashboard', icon: HomeIcon },
   {
-    name: 'Invoices',
-    href: '/dashboard/invoices',
+    name: 'Constancias',
+    href: '/dashboard/constancias',
     icon: DocumentDuplicateIcon,
   },
-  { name: 'Customers', href: '/dashboard/customers', icon: UserGroupIcon },
+  { name: 'Personal', href: '/dashboard/personal', icon: UserGroupIcon },
+  { name: 'Cuarteleros', href: '/dashboard/cuarteleros', icon: UserGroupIcon },
 ];
 
 export default function NavLinks() {

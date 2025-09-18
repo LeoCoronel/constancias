@@ -1,7 +1,11 @@
 import postgres from 'postgres';
 import {
+  CuarteleroField,
+  CuartelerosTableType,
   CustomerField,
   CustomersTableType,
+  PersonalField,
+  PersonalTableType,
   InvoiceForm,
   InvoicesTable,
   LatestInvoiceRaw,
@@ -214,5 +218,176 @@ export async function fetchFilteredCustomers(query: string) {
   } catch (err) {
     console.error('Database Error:', err);
     throw new Error('Failed to fetch customer table.');
+  }
+}
+
+export async function fetchCuarteleros() {
+  try {
+    const cuarteleros = await sql<CuarteleroField[]>`
+      SELECT
+        id,
+        name,
+        coalesce(image_url, '/images/Operador.png') as image_url
+      FROM cuarteleros
+      ORDER BY name ASC
+    `;
+
+    return cuarteleros;
+  } catch (err) {
+    console.error('Database Error:', err);
+    throw new Error('Failed to fetch all cuarteleros.');
+  }
+}
+
+export async function fetchCuartelerosPages(query: string) {
+  try {
+    const data = await sql`SELECT COUNT(*)
+    FROM cuarteleros
+    WHERE
+      cuarteleros.name ILIKE ${`%${query}%`}
+  `;
+
+    const totalPages = Math.ceil(Number(data[0].count) / ITEMS_PER_PAGE);
+    return totalPages;
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch total number of cuarteleros.');
+  }
+}
+
+export async function fetchFilteredCuarteleros(
+  query: string,
+  currentPage: number,
+) {
+  const offset = (currentPage - 1) * ITEMS_PER_PAGE;
+
+  try {
+    const cuarteleros = await sql<CuartelerosTableType[]>`
+      SELECT
+        cuarteleros.id,
+        cuarteleros.name,
+        cuarteleros.image_url
+      FROM cuarteleros
+      WHERE
+        cuarteleros.name ILIKE ${`%${query}%`}
+      ORDER BY cuarteleros.id DESC
+      LIMIT ${ITEMS_PER_PAGE} OFFSET ${offset}
+    `;
+
+    return cuarteleros;
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch cuarteleros.');
+  }
+}
+
+export async function fetchCuarteleroById(id: string) {
+  try {
+    const data = await sql<CuarteleroField[]>`
+      SELECT
+        cuarteleros.id,
+        cuarteleros.name,
+        coalesce(cuarteleros.image_url, '/images/Operador.png') as image_url
+      FROM cuarteleros
+      WHERE cuarteleros.id = ${id}
+    `;
+
+    return data[0];
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch cuartelero.');
+  }
+}
+
+export async function fetchPersonal() {
+  try {
+    const personal = await sql<PersonalField[]>`
+      SELECT
+        id,
+        name,
+        cargo,
+        legajo,
+        estado,
+        chofer,
+        situacion,
+        coalesce(image_url, '/images/Operador.png') as image_url
+      FROM personal
+      ORDER BY name ASC
+    `;
+
+    return personal;
+  } catch (err) {
+    console.error('Database Error:', err);
+    throw new Error('Failed to fetch all personal.');
+  }
+}
+
+export async function fetchPersonalPages(query: string) {
+  try {
+    const data = await sql`SELECT COUNT(*)
+    FROM personal
+    WHERE
+      personal.name ILIKE ${`%${query}%`}
+  `;
+
+    const totalPages = Math.ceil(Number(data[0].count) / ITEMS_PER_PAGE);
+    return totalPages;
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch total number of personal.');
+  }
+}
+
+export async function fetchFilteredPersonal(
+  query: string,
+  currentPage: number,
+) {
+  const offset = (currentPage - 1) * ITEMS_PER_PAGE;
+
+  try {
+    const personal = await sql<PersonalTableType[]>`
+      SELECT
+        personal.id,
+        personal.name,
+        personal.image_url,
+        personal.cargo,
+        personal.legajo,
+        personal.estado,
+        personal.chofer,
+        personal.situacion
+      FROM personal
+      WHERE
+        personal.name ILIKE ${`%${query}%`}
+      ORDER BY personal.legajo DESC
+      LIMIT ${ITEMS_PER_PAGE} OFFSET ${offset}
+    `;
+
+    return personal;
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch personal.');
+  }
+}
+
+export async function fetchPersonalById(id: string) {
+  try {
+    const data = await sql<PersonalField[]>`
+      SELECT
+        personal.id,
+        personal.name,
+        personal.image_url,
+        personal.cargo,
+        personal.legajo,
+        personal.estado,
+        personal.chofer,
+        personal.situacion,
+      FROM personal
+      WHERE personal.id = ${id}
+    `;
+
+    return data[0];
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch personal.');
   }
 }

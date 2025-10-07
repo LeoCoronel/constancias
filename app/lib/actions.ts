@@ -250,7 +250,7 @@ export async function updateCuartelero(
   if (!nameCuartelero || nameCuartelero.trim().length === 0) {
     errors.name = ["El nombre es obligatorio"];
   }
-  if (file && !file.type.startsWith("image/")) {
+  if (file && file.size > 0 && !file.type.startsWith("image/")) {
     errors.image_url = ["El archivo debe ser una imagen válida"];
   }
   if (Object.keys(errors).length > 0) {
@@ -308,27 +308,26 @@ export async function deleteCuartelero(id: string) {
 export async function createPersonal(
   prevState: StatePersonal,
   formData: FormData
-) {
+): Promise<StatePersonal> {
+  console.log("FORM DATA:", formData);
   const name = formData.get("name") as string;
   const file = formData.get("url_image") as File | null;
   const estado = formData.get("estado") as string;
   const legajo = formData.get("legajo") as string;
   const cargo = formData.get("cargo") as string;
-  const chofer = formData.get("chofer") as string;
+  const chofer = formData.get("chofer") === "on";
   const situacion = formData.get("situacion") as string;
 
   let imageUrl = "/images/Operador.png"; // default
 
   if (file && file.size > 0) {
-    const fileName = `${randomUUID()}-${file.name}`;
+    const fileName = `${crypto.randomUUID()}-${file.name}`;
 
-    // Subir al bucket
     const { error } = await supabase.storage
       .from("personal")
       .upload(fileName, file);
 
     if (!error) {
-      // Obtener URL pública
       const { data } = supabase.storage
         .from("personal")
         .getPublicUrl(fileName);
@@ -336,19 +335,26 @@ export async function createPersonal(
     }
   }
 
-  console.log("DATOS A SUBIR:", { name, imageUrl });
-
   try {
     await sql`
       INSERT INTO personal (name, image_url, estado, legajo, cargo, chofer, situacion)
       VALUES (${name}, ${imageUrl}, ${estado}, ${legajo}, ${cargo}, ${chofer}, ${situacion})
     `;
   } catch (error) {
-    return { message: "Database Error: Failed to Create Personal" };
+    console.log("ERROR EN INSERT PERSONAL:", error);
+    return {
+      message: "Database Error: Failed to Create Personal",
+      errors: {}, // 👈 devolvé aunque sea vacío
+    };
   }
 
-  revalidatePath("/dashboard/cuarteleros");
-  redirect("/dashboard/cuarteleros");
+  revalidatePath("/dashboard/personal");
+  redirect("/dashboard/personal");
+
+  return {
+    message: "Personal creado correctamente",
+    errors: {},
+  };
 }
 
 export async function updatePersonal(
@@ -361,9 +367,8 @@ export async function updatePersonal(
   const estado = formData.get("estado") as string;
   const legajo = formData.get("legajo") as string;
   const cargo = formData.get("cargo") as string;
-  const chofer = formData.get("chofer") as string;
+  const chofer = formData.get("chofer") === "on";
   const situacion = formData.get("situacion") as string;
-
   // Obtener Personal actual para sacar la imagen vieja
   let personalActual: PersonalField | undefined;
   try {
@@ -386,7 +391,7 @@ export async function updatePersonal(
   }
 
   let imageUrl = personalActual?.image_url || "/images/Operador.png"; // default
-
+  console.log("PERSONAL ACTUAL:", personalActual);
   // Validaciones
   const errors: StatePersonal["errors"] = {};
   if (!namePersonal || namePersonal.trim().length === 0) {
@@ -398,10 +403,10 @@ export async function updatePersonal(
   if (!cargo || cargo.trim().length === 0) {
     errors.cargo = ["El cargo es obligatorio"];
   }
-  if (chofer !== "true" && chofer !== "false") {
+  if (chofer !== true && chofer !== false) {
     errors.chofer = ["El chofer debe ser verdadero o falso"];
   }
-  if (file && !file.type.startsWith("image/")) {
+  if (file && file.size > 0 && !file.type.startsWith("image/")) {
     errors.image_url = ["El archivo debe ser una imagen válida"];
   }
   if (Object.keys(errors).length > 0) {
@@ -413,26 +418,34 @@ export async function updatePersonal(
 
     // Subir al bucket
     const { error } = await supabase.storage
-      .from("cuarteleros")
+      .from("personal")
       .upload(fileName, file);
 
     if (!error) {
       // Obtener URL pública
       const { data } = supabase.storage
-        .from("cuarteleros")
+        .from("personal")
         .getPublicUrl(fileName);
       // Borrar vieja si no era la default
       if (imageUrl && !imageUrl.includes("/images/Operador.png")) {
         const oldFileName = imageUrl.split("/").pop();
         if (oldFileName) {
-          await supabase.storage.from("cuarteleros").remove([oldFileName]);
+          await supabase.storage.from("personal").remove([oldFileName]);
         }
       }
 
       imageUrl = data.publicUrl;
     }
   }
-
+  console.log("DATOS A ACTUALIZAR:", {
+    namePersonal,
+    imageUrl,
+    estado,
+    legajo,
+    cargo,
+    chofer,
+    situacion,
+  });
   try {
     await sql`
       UPDATE personal

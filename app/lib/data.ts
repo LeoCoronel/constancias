@@ -380,7 +380,7 @@ export async function fetchPersonalById(id: string) {
         personal.legajo,
         personal.estado,
         personal.chofer,
-        personal.situacion,
+        personal.situacion
       FROM personal
       WHERE personal.id = ${id}
     `;

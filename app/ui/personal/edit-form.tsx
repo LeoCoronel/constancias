@@ -1,24 +1,25 @@
 'use client';
 
-import { CuarteleroForm } from '@/app/lib/definitions';
+import { PersonalForm } from '@/app/lib/definitions';
 import {
   UserCircleIcon,
 } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import { Button } from '@/app/ui/button';
-import { updateCuartelero } from '@/app/lib/actions';
+import { updatePersonal } from '@/app/lib/actions';
 import { useActionState, useState } from 'react';
-import { StateCuartelero } from '@/app/lib/schemas';
+import { StatePersonal } from '@/app/lib/schemas';
+import { jerarquias, situaciones } from '@/app/lib/definitions';
 
-export default function EditCuarteleroForm({
-  cuartelero,
+export default function EditPersonalForm({
+  personal,
 }: {
-  cuartelero: CuarteleroForm;
+  personal: PersonalForm;
 }) {
-  const initialState: StateCuartelero = { message: null, errors: {} };
-  const updateCuarteleroWithId = updateCuartelero.bind(null, cuartelero.id);
-  const [state, formAction] = useActionState(updateCuarteleroWithId, initialState);
-  const [previewImage, setPreviewImage] = useState<string | null>(cuartelero.image_url || "/images/Operador.png");
+  const initialState: StatePersonal = { message: null, errors: {} };
+  const updatePersonalWithId = updatePersonal.bind(null, personal.id);
+  const [state, formAction] = useActionState(updatePersonalWithId, initialState);
+  const [previewImage, setPreviewImage] = useState<string | null>(personal.image_url || "/images/Operador.png");
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -31,10 +32,10 @@ export default function EditCuarteleroForm({
   return (
     <form action={formAction}>
       <div className="rounded-md bg-gray-50 p-4 md:p-6">
-        {/* Cuartelero Name */}
+        {/* Personal Name */}
         <div className="mb-4">
-          <label htmlFor="cuartelero" className="mb-2 block text-sm font-medium">
-            Nombre cuartelero
+          <label htmlFor="name" className="mb-2 block text-sm font-medium">
+            Nombre
           </label>
           <div className="relative mt-2 rounded-md">
             <div className="relative">
@@ -45,11 +46,11 @@ export default function EditCuarteleroForm({
                 placeholder="Nombre del cuartelero"
                 className="peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500"
                 aria-describedby="cuartelero-error"
-                defaultValue={cuartelero.name}
+                defaultValue={personal.name}
               />
               <UserCircleIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
             </div>
-            <div id="cuartelero-error" aria-live="polite" aria-atomic="true">
+            <div id="name-error" aria-live="polite" aria-atomic="true">
               {state.errors?.name &&
                 state.errors.name.map((error: string) => (
                   <p className="mt-2 text-sm text-red-500" key={error}>
@@ -57,6 +58,112 @@ export default function EditCuarteleroForm({
                   </p>
                 ))}
             </div>
+          </div>
+        </div>
+        {/* Jerarquía */}
+        <div className="mb-4">
+          <label htmlFor="cargo" className="mb-2 block text-sm font-medium">
+            Jerarquía
+          </label>
+          <div className="relative">
+            <select
+              id="cargo"
+              name="cargo"
+              className="peer block w-full cursor-pointer rounded-md border border-gray-200 py-2 text-sm outline-2 placeholder:text-gray-500"
+              aria-describedby="cargo-error"
+              defaultValue={personal.cargo || ""}
+            >
+              <option value="" disabled>
+                Seleccione una jerarquía
+              </option>
+              {jerarquias.map((jerarquia) => (
+                <option key={jerarquia.id} value={jerarquia.id}>
+                  {jerarquia.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div id="cargo-error" aria-live="polite" aria-atomic="true">
+            {state.errors?.cargo &&
+              state.errors.cargo.map((error: string) => (
+                <p className="mt-2 text-sm text-red-500" key={error}>
+                  {error}
+                </p>
+              ))}
+          </div>
+        </div>
+        {/* Chofer */}
+        <div className="mb-4">
+          <label htmlFor="chofer" className="mb-2 block text-sm font-medium">
+            Es chofer
+          </label>
+          <input defaultChecked={personal.chofer} type="checkbox" name="chofer" id="chofer" className="peer h-5 w-5 cursor-pointer transition-all appearance-none rounded shadow hover:shadow-md border border-slate-300 checked:bg-slate-800 checked:border-slate-800" />
+          <div id="chofer-error" aria-live="polite" aria-atomic="true">
+            {state.errors?.chofer &&
+              state.errors.chofer.map((error: string) => (
+                <p className="mt-2 text-sm text-red-500" key={error}>
+                  {error}
+                </p>
+              ))}
+          </div>
+        </div>
+        {/* Legajo */}
+        <div className="mb-4">
+          <label htmlFor="name" className="mb-2 block text-sm font-medium">
+            Legajo personal
+          </label>
+          <div className="relative mt-2 rounded-md">
+            <div className="relative">
+              <input
+                id="legajo"
+                name="legajo"
+                type="text"
+                placeholder="Legajo"
+                className="peer block w-full rounded-md border border-gray-200 py-2 text-sm outline-2 placeholder:text-gray-500"
+                aria-describedby="legajo-error"
+                defaultValue={personal.legajo || ''}
+              />
+            </div>
+            <div id="legajo-error" aria-live="polite" aria-atomic="true">
+              {state.errors?.legajo &&
+                state.errors.legajo.map((error: string) => (
+                  <p className="mt-2 text-sm text-red-500" key={error}>
+                    {error}
+                  </p>
+                ))}
+            </div>
+          </div>
+        </div>
+        {/* Situación */}
+        <div className="mb-4">
+          <label htmlFor="situacion" className="mb-2 block text-sm font-medium">
+            Situación
+          </label>
+          <div className="relative">
+            <select
+              id="situacion"
+              name="situacion"
+              className="peer block w-full cursor-pointer rounded-md border border-gray-200 py-2 text-sm outline-2 placeholder:text-gray-500"
+              aria-describedby="situacion-error"
+              defaultValue={personal.situacion || ""}
+            >
+              <option value="" disabled>
+                Seleccione una situación
+              </option>
+              {situaciones.map((situacion) => (
+                <option key={situacion.id} value={situacion.id}>
+                  {situacion.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div id="situacion-error" aria-live="polite" aria-atomic="true">
+            {state.errors?.situacion &&
+              state.errors.situacion.map((error: string) => (
+                <p className="mt-2 text-sm text-red-500" key={error}>
+                  {error}
+                </p>
+              ))}
           </div>
         </div>
         {/* Image URL */}
@@ -70,7 +177,7 @@ export default function EditCuarteleroForm({
             <div className="mb-2">
               <img
                 src={previewImage}
-                alt={`Foto de ${cuartelero.name}`}
+                alt={`Foto de ${personal.name}`}
                 className="h-20 w-20 rounded-md object-cover border border-gray-200"
               />
             </div>
@@ -93,12 +200,12 @@ export default function EditCuarteleroForm({
       </div>
       <div className="mt-6 flex justify-end gap-4">
         <Link
-          href="/dashboard/cuarteleros"
+          href="/dashboard/personal"
           className="flex h-10 items-center rounded-lg bg-gray-100 px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-200"
         >
           Cancelar
         </Link>
-        <Button type="submit">Editar Cuartelero</Button>
+        <Button type="submit">Editar Personal</Button>
       </div>
     </form>
   );

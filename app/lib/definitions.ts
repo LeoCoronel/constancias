@@ -147,27 +147,52 @@ export type CuarteleroForm = {
   image_url: string;
 };
 
+export type PersonalForm = {
+  id: string;
+  name: string;
+  image_url: string;
+  cargo: string;
+  legajo: string;
+  estado: string;
+  chofer: boolean;
+  situacion: string;
+  servicios: string;
+};
+
 export const jerarquias = [
   // Grupo A
-  { id: "cadete", name: "Cadete" },
-  { id: "bombero", name: "Bombero" },
+  { id: "cadete", name: "Cadete", type: "cadete" },
+  { id: "bombero", name: "Bombero", type: "bombero" },
 
   // Grupo B
-  { id: "subayudante", name: "Suboficial Subayudante" },
-  { id: "ayudante", name: "Suboficial Ayudante" },
-  { id: "ayudante_primera", name: "Suboficial Ayudante de Primera" },
+  { id: "subayudante", name: "Suboficial Subayudante", type: "suboficial" },
+  { id: "ayudante", name: "Suboficial Ayudante", type: "suboficial" },
+  { id: "ayudante_primera", name: "Suboficial Ayudante de Primera", type: "suboficial" },
 
   // Grupo C
-  { id: "ayudante_principal", name: "Suboficial Ayudante Principal" },
-  { id: "ayudante_mayor", name: "Suboficial Ayudante Mayor" },
+  { id: "ayudante_principal", name: "Suboficial Ayudante Principal", type: "suboficial" },
+  { id: "ayudante_mayor", name: "Suboficial Ayudante Mayor", type: "suboficial" },
 
   // Grupo D
-  { id: "oficial_auxiliar", name: "Oficial Auxiliar" },
-  { id: "oficial_auxiliar_escuadra", name: "Oficial Auxiliar de Escuadra" },
-  { id: "oficial_auxiliar_dotacion", name: "Oficial Auxiliar de Dotación" },
+  { id: "oficial_auxiliar", name: "Oficial Auxiliar", type: "oficial" },
+  { id: "oficial_auxiliar_escuadra", name: "Oficial Auxiliar de Escuadra", type: "oficial" },
+  { id: "oficial_auxiliar_dotacion", name: "Oficial Auxiliar de Dotación", type: "oficial" },
 
-  { id: "subcomandante", name: "Subcomandante" },
-  { id: "comandante", name: "Comandante" },
-  { id: "comandante_mayor", name: "Comandante Mayor" },
-  { id: "comandante_general", name: "Comandante General" },
+  { id: "subcomandante", name: "Subcomandante", type: "oficial" },
+  { id: "comandante", name: "Comandante", type: "oficial" },
+  { id: "comandante_mayor", name: "Comandante Mayor", type: "oficial" },
+  { id: "comandante_general", name: "Comandante General", type: "oficial" },
+];
+
+export const estados = [
+  { id: "activo", name: "Activo" },
+  { id: "inactivo", name: "Inactivo" },
+  { id: "suspendido", name: "Suspendido" },
+];
+
+export const situaciones = [
+  { id: "licencia_ordinaria", name: "Licencia Ordinaria" },
+  { id: "licencia_extraordinaria", name: "Licencia Extraordinaria" },
+  { id: "licencia_medica", name: "Licencia Médica" },
+  { id: "castigo", name: "Cumpliendo Castigo" },
 ];

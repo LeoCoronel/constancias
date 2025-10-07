@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { lusitana } from '@/app/ui/fonts';
-import { FormattedPersonalTable } from '@/app/lib/definitions';
+import { FormattedPersonalTable, jerarquias } from '@/app/lib/definitions';
 import { UpdatePersonal, DeletePersonal } from './buttons';
 import { fetchFilteredPersonal } from '@/app/lib/data';
 
@@ -53,15 +53,21 @@ export default async function PersonalTable({
                 <thead className="rounded-md bg-gray-50 text-left text-sm font-normal">
                   <tr>
                     <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
-                      Name
+                      Nombre
+                    </th>
+                    <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
+                      Jerarquía
+                    </th>
+                    <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
+                      Legajo
                     </th>
                   </tr>
                 </thead>
 
                 <tbody className="divide-y divide-gray-200 text-gray-900">
                   {personal.map((person) => (
-                    <tr key={person.id} className="group">
-                      <td className="whitespace-nowrap bg-white py-5 pl-4 pr-3 text-sm text-black group-first-of-type:rounded-md group-last-of-type:rounded-md sm:pl-6">
+                    <tr key={person.id} className="group hover:bg-gray-50 odd:bg-gray-100 even:bg-gray-300 cursor-pointer">
+                      <td className="whitespace-nowrap py-5 pl-4 pr-3 text-sm text-black sm:pl-6">
                         <div className="flex items-center gap-3">
                           <Image
                             src={person.image_url || '/images/Operador.png'}
@@ -71,6 +77,23 @@ export default async function PersonalTable({
                             height={28}
                           />
                           <p>{person.name}</p>
+                        </div>
+                      </td>
+                      <td className="whitespace-nowrap py-5 pl-4 pr-3 text-sm text-black sm:pl-6">
+                        <div className="flex items-center gap-3">
+                          <Image
+                            src={`/images/${jerarquias.find(j => j.id === person.cargo)?.type || 'basic'}.png`}
+                            className="rounded-full bg-slate-600 p-1"
+                            alt={`Jerarquia picture`}
+                            width={28}
+                            height={28}
+                          />
+                          <p>{jerarquias.find(j => j.id === person.cargo)?.name}</p>
+                        </div>
+                      </td>
+                      <td className="whitespace-nowrap py-5 pl-4 pr-3 text-sm text-black sm:pl-6">
+                        <div className="flex items-center gap-3">
+                          <p>234/{person.legajo}</p>
                         </div>
                       </td>
                       <td className="whitespace-nowrap py-3 pl-6 pr-3">

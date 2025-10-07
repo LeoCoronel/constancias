@@ -218,7 +218,7 @@ export const PersonalSchema = z.object({
       "licencia_ordinaria",
       "licencia_extraordinaria",
       "licencia_medica",
-      "suspendido",
+      "castigo",
     ])
     .nullable().optional(),
   servicios: z.array(ServicioSchema).optional(),

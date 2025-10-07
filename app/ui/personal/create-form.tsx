@@ -141,7 +141,7 @@ export default function Form() {
         >
           Cancelar
         </Link>
-        <Button type="submit">Crear Cuartelero</Button>
+        <Button type="submit">Crear Personal</Button>
       </div>
     </form>
   );

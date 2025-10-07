@@ -20,6 +20,7 @@ const links = [
   },
   { name: 'Personal', href: '/dashboard/personal', icon: UserGroupIcon },
   { name: 'Cuarteleros', href: '/dashboard/cuarteleros', icon: UserGroupIcon },
+  { name: 'Ordenes de jefatura', href: '/dashboard/ordenes', icon: DocumentDuplicateIcon },
 ];
 
 export default function NavLinks() {
